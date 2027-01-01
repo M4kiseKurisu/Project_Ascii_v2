@@ -1,0 +1,20 @@
+# CMake build trees (including FetchContent downloads)
+/build/
+/build-*/
+/cmake-build-*/
+/out/build/
+
+# Local CMake settings and editor-generated compilation database
+/CMakeUserPresets.json
+/compile_commands.json
+
+# Local IDE and debugger files
+/.idea/
+/.vs/
+/.cache/clangd/
+*.dSYM/
+*.xcuserstate
+xcuserdata/
+
+# macOS Finder metadata
+.DS_Store
