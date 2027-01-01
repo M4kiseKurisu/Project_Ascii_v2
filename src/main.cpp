@@ -28,8 +28,28 @@ int main(int argc, char* argv[]) {
     }
     std::cout << "Window created successfully.\n";
 
-    SDL_PumpEvents();
-    SDL_Delay(3000);
+    bool running = true;
+    while (running) {
+        SDL_Event event{};
+        while (SDL_PollEvent(&event)) {
+            switch (event.type) {
+                case SDL_EVENT_QUIT:
+                    std::cout << "Quit requested.\n";
+                    running = false;
+                    break;
+                case SDL_EVENT_KEY_DOWN:
+                    if (event.key.key == SDLK_ESCAPE) {
+                        std::cout << "Escape pressed.\n";
+                        running = false;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        SDL_Delay(10);
+    }
+
     SDL_DestroyWindow(window);
     SDL_Quit();
 
