@@ -1,22 +1,16 @@
 #include <iostream>
-#include <SDL3/SDL_version.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
 
-int main() {
-    std::cout << "ProjectAscii_v2\n";
-    std::cout << "C++ standard: " << __cplusplus << "\n\n";
+int main(int argc, char* argv[]) {
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
+        std::cerr << "SDL_Init failed: "
+                  << SDL_GetError() << '\n';
+        SDL_Quit();
+        return 1;
+    }
 
-    constexpr int compiled_version = SDL_VERSION;
-    const int runtime_version = SDL_GetVersion();
-
-    std::cout << "SDL compiled version: "
-              << SDL_VERSIONNUM_MAJOR(compiled_version) << '.'
-              << SDL_VERSIONNUM_MINOR(compiled_version) << '.'
-              << SDL_VERSIONNUM_MICRO(compiled_version) << '\n';
-
-    std::cout << "SDL runtime version: "
-              << SDL_VERSIONNUM_MAJOR(runtime_version) << '.'
-              << SDL_VERSIONNUM_MINOR(runtime_version) << '.'
-              << SDL_VERSIONNUM_MICRO(runtime_version) << '\n';
-
+    std::cout << "SDL initialized successfully.\n";
+    SDL_Quit();
     return 0;
 }
