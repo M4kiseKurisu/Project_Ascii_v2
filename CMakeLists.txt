@@ -18,6 +18,8 @@ add_executable(ProjectAscii_v2
     src/main.cpp
 
     src/app/app_config.hpp
+    src/app/app_input.hpp
+    src/app/app_input.cpp
     src/app/game_loop.hpp
     src/app/game_loop.cpp
 )
