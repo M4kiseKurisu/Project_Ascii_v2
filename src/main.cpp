@@ -32,7 +32,7 @@ int main(int argc, char* argv[]) {
     
 
     app::GameLoop game_loop;
-    game_loop.run();  // 指示app::GameLoop类对象运行主循环run()
+    game_loop.run(config.target_fps);  // 指示app::GameLoop类对象运行主循环run()
 
     SDL_DestroyWindow(window);
     SDL_Quit();
