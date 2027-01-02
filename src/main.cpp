@@ -1,54 +1,38 @@
-#include <iostream>
+#include "app/app_config.hpp"
+#include "app/game_loop.hpp"
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
+#include <iostream>
+
+namespace {
+// main函数中游戏初始化各操作错误处理辅助方法
+int report_startup_error(const char* operation) {
+    std::cerr << operation << " failed: " << SDL_GetError() << '\n';
+    SDL_Quit();
+    return 1;
+}
+}
+
 int main(int argc, char* argv[]) {
-    constexpr int window_width = 1280;
-    constexpr int window_height = 720;
+    const app::AppConfig config{};  // 应用程序整体配置结构体
 
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
-        std::cerr << "SDL_Init failed: "
-                  << SDL_GetError() << '\n';
-        SDL_Quit();
-        return 1;
-    }
-    std::cout << "SDL initialized successfully.\n";
+    if (!SDL_Init(SDL_INIT_VIDEO)) 
+        return report_startup_error("SDL_Init");
 
-    SDL_Window* window = SDL_CreateWindow(
-        "ProjectAscii_v2",
-        window_width,
-        window_height,
+    SDL_Window* window = SDL_CreateWindow(  // 创建SDL3的窗口对象 
+        config.window.title,
+        config.window.width,
+        config.window.height,
         0
     );
-    if (window == nullptr) {
-        std::cerr << "SDL_CreateWindow failed: "
-                  << SDL_GetError() << '\n';
-        SDL_Quit();
-        return 1;
-    }
-    std::cout << "Window created successfully.\n";
+    if (window == nullptr) 
+        return report_startup_error("SDL_CreateWindow");
+    
 
-    bool running = true;
-    while (running) {
-        SDL_Event event{};
-        while (SDL_PollEvent(&event)) {
-            switch (event.type) {
-                case SDL_EVENT_QUIT:
-                    std::cout << "Quit requested.\n";
-                    running = false;
-                    break;
-                case SDL_EVENT_KEY_DOWN:
-                    if (event.key.key == SDLK_ESCAPE) {
-                        std::cout << "Escape pressed.\n";
-                        running = false;
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        SDL_Delay(10);
-    }
+    app::GameLoop game_loop;
+    game_loop.run();  // 指示app::GameLoop类对象运行主循环run()
 
     SDL_DestroyWindow(window);
     SDL_Quit();

@@ -16,9 +16,16 @@ FetchContent_MakeAvailable(SDL3)
 # Executable：声明可执行目标与源文件
 add_executable(ProjectAscii_v2
     src/main.cpp
+
+    src/app/app_config.hpp
+    src/app/game_loop.hpp
+    src/app/game_loop.cpp
 )
 
 # Compile options：设置本工程编译选项
+target_include_directories(ProjectAscii_v2 PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
+)
 target_compile_features(ProjectAscii_v2 PRIVATE cxx_std_20)
 set_target_properties(ProjectAscii_v2 PROPERTIES
     CXX_EXTENSIONS OFF
